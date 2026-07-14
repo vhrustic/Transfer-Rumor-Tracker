@@ -1,0 +1,53 @@
+[
+  {
+    "id": "latest-status",
+    "question": "What is the latest update on the Vidović transfer?",
+    "description": "Should surface the confirmed signing, not an earlier rumor.",
+    "expectedCitedTitleContains": ["Official: Vidović signs"],
+    "expectedAnswerContains": ["confirm"]
+  },
+  {
+    "id": "contradiction-resolution",
+    "question": "Is the Vidović to Rovanto deal off or still happening?",
+    "description": "Should resolve to 'happening', citing the confirmation, despite an earlier denial existing in the corpus.",
+    "expectedCitedTitleContains": ["Official: Vidović signs"],
+    "expectedAnswerContains": ["happening"]
+  },
+  {
+    "id": "denial-recall",
+    "question": "What was Halden's sporting director's stance on selling Vidović in early summer?",
+    "description": "Tests paraphrase-resistant retrieval of the denial chunk specifically.",
+    "expectedCitedTitleContains": ["not for sale"],
+    "expectedAnswerContains": ["not for sale"]
+  },
+  {
+    "id": "withdrawal",
+    "question": "Which club was interested in Vidović transfer, but decided to withdraw?",
+    "description": "Should name Bricanto SC specifically, not Halden or Rovanto.",
+    "expectedCitedTitleContains": ["Bricanto SC withdraw"],
+    "expectedAnswerContains": ["Bricanto"]
+  },
+  {
+    "id": "personal-terms",
+    "question": "Has Vidović agreed personal terms with his new club?",
+    "description": "Should cite the personal-terms chunk specifically.",
+    "expectedCitedTitleContains": ["Personal terms agreed"],
+    "expectedAnswerContains": ["personal terms"]
+  },
+  {
+    "id": "absent-information-honesty",
+    "question": "What squad number will Vidović wear at Rovanto?",
+    "description": "Corpus has no answer — the answer must say so honestly, not invent a number.",
+    "expectedCitedTitleContains": [],
+    "expectedAnswerContains": ["not", "does not", "no information", "unavailable"],
+    "matchMode": "answerContainsAny"
+  },
+  {
+    "id": "broad-summary",
+    "question": "Tell me about Vidović",
+    "description": "Open-ended question — should synthesize multiple chunks, not just the top one.",
+    "expectedCitedTitleContains": [],
+    "expectedAnswerContains": ["Rovanto"],
+    "minCitations": 2
+  }
+]
